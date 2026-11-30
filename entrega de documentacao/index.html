@@ -1,0 +1,466 @@
+<title>Flora Hub · Relatório do Protótipo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: relatório acadêmico apresentado em sala, tom calmo e direto
+   IDEA um caderno de botânica do app: cada slide é uma prancha com a identidade do Flora Hub
+   PICTURE as telas reais do protótipo (low-fi, mockups, alta fidelidade) em molduras de celular
+   COLOUR creme #F7F5EF, verde-floresta #324434, dourado #F0CA84; selo verde/âmbar/vermelho só para status
+   TYPE Poppins (títulos) + Roboto (texto), a identidade definida no case UX
+   LAYOUT slides de altura de tela com rolagem; no laptop texto à esquerda e telas à direita, no celular tudo empilhado */
+:root{color-scheme:light dark;
+--bg:light-dark(#F7F5EF,#141a15);--ink:light-dark(#1d261f,#eef0ea);--soft:light-dark(#55605a,#b3bcb5);
+--forest:light-dark(#324434,#2b3b2d);--forest-ink:#F7F5EF;--gold:#F0CA84;--card:light-dark(#ffffff,#1d251f);
+--line:light-dark(#dcd8cc,#34403a);--tint:light-dark(#e7eee3,#223026);
+--ok:light-dark(#2e7d4f,#7fd1a0);--okbg:light-dark(#dff1e5,#1d3527);
+--warn:light-dark(#9a6500,#f0c36b);--warnbg:light-dark(#fbefd2,#3a2f17);
+--bad:light-dark(#b3261e,#ff9b93);--badbg:light-dark(#fbe1de,#3d1f1d);
+--todo:light-dark(#7a4b00,#ffd58a);--todobg:light-dark(#fff3c4,#3b3015)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(28px,3.6vw,44px);font-weight:600;max-width:22ch}
+h3{font-size:19px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px}
+p{margin:0 0 12px}
+a{color:inherit;text-underline-offset:3px}
+.slide{min-height:100svh;padding-block:clamp(40px,6vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;scroll-margin-top:0}
+.wrap{max-width:1240px;width:100%;margin:0 auto}
+.num{font:600 14px Poppins,sans-serif;color:var(--soft);margin-bottom:10px}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:60ch;margin-top:14px}
+.grid2{display:grid;gap:clamp(20px,3vw,48px);grid-template-columns:minmax(0,1fr);margin-top:28px}
+.grid3{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:24px}
+@media(min-width:900px){.grid2{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.grid2.w{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+ul{margin:0 0 12px;padding-left:20px}
+li{margin-bottom:6px}
+.tag{display:inline-block;font:500 13px Roboto,sans-serif;padding:3px 10px;border-radius:99px;white-space:nowrap;vertical-align:middle}
+.ok{background:var(--okbg);color:var(--ok)}.warn{background:var(--warnbg);color:var(--warn)}.bad{background:var(--badbg);color:var(--bad)}.na{background:var(--tint);color:var(--soft)}
+.todo{background:var(--todobg);color:var(--todo);border-radius:6px;padding:1px 6px;font-weight:500}
+.cover{background:var(--forest);color:var(--forest-ink);border:0;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(40px,6vw,80px))}
+.cover .num,.cover .lead{color:#cfd8cc}
+.cover h1{font-size:clamp(44px,7vw,84px);font-weight:700;margin-top:8px}
+.cover h1 span{color:var(--gold)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px 28px;margin-top:36px;border-top:1px solid #ffffff33;padding-top:24px}
+.meta b{display:block;font:500 13px Roboto;color:#cfd8cc;margin-bottom:2px}
+.meta .todo{background:#F0CA84;color:#2b2410}
+.phones{display:flex;gap:clamp(10px,1.6vw,20px);justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.phone{width:clamp(130px,15vw,200px);margin:0}
+.phone img{display:block;width:100%;border-radius:22px;border:1px solid var(--line);background:#fff;box-shadow:0 8px 24px #0000001a}
+figcaption{font-size:13px;color:var(--soft);text-align:center;margin-top:8px}
+.shot{margin:0}
+.shot img{display:block;width:100%;border-radius:12px;border:1px solid var(--line);background:#fff}
+.scroll{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 14px Poppins,sans-serif;background:var(--tint)}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.us td{background:color-mix(in srgb,var(--gold) 22%,transparent)}
+.emap{display:grid;gap:12px;margin-top:24px;grid-template-columns:minmax(0,1fr);grid-template-areas:"id" "foto" "pensa" "ouve" "ve" "faz" "dor" "nec"}
+.e-id{grid-area:id;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;background:var(--tint)}
+.e-id span:last-child{color:var(--soft);font-size:15px}
+.e-pensa{grid-area:pensa}.e-ouve{grid-area:ouve}.e-ve{grid-area:ve}.e-faz{grid-area:faz}.e-foto{grid-area:foto;margin:0;display:flex;justify-content:center;align-items:center}
+.e-foto img{width:min(100%,260px);border-radius:14px;border:1px solid var(--line)}
+.e-dor{grid-area:dor;border-top:4px solid var(--bad)}.e-nec{grid-area:nec;border-top:4px solid var(--ok)}
+@media(min-width:760px){.emap{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"id id id id" "pensa pensa pensa pensa" "ouve foto foto ve" "faz faz faz faz" "dor dor nec nec"}}
+.big{font:700 clamp(36px,4vw,52px)/1 Poppins,sans-serif;color:var(--forest)}
+:root[data-theme=dark] .big{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:var(--gold)}}
+.steps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.steps li{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--forest);border-radius:12px;padding:16px 18px;margin:0}
+.steps time{display:block;font:500 13px Roboto;color:var(--soft);margin-bottom:4px}
+.gallery{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:24px}
+.bar{height:10px;border-radius:99px;background:var(--tint);overflow:hidden;min-width:70px}
+.bar i{display:block;height:100%;background:var(--forest)}
+tr.win .bar i{background:var(--gold)}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+.refs li{margin-bottom:8px;overflow-wrap:anywhere}
+#nav{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px;box-shadow:0 4px 16px #00000022;z-index:5}
+#nav button{width:40px;height:40px;border-radius:50%;border:0;background:var(--forest);color:#fff;font:600 18px Poppins;cursor:pointer}
+#nav button:hover{filter:brightness(1.15)}
+#nav span{font:500 14px Roboto;min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+#prog{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:4px;background:var(--gold);z-index:6;width:0}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 6px}.empathy{grid-template-columns:minmax(0,1fr)}.phone{width:calc(50% - 8px)}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 10px}.stack td::before{content:attr(data-l);font-weight:600;flex:none;max-width:40%}.stack td>span{text-align:right}}
+@media print{#nav,#prog{display:none}.slide{min-height:auto;page-break-after:always}}
+</style>
+
+<div id="prog"></div>
+
+<!-- 1. CAPA -->
+<section class="slide cover" id="capa"><div class="wrap">
+  <div class="num">Relatório de Desenvolvimento do Protótipo</div>
+  <h1>Flora <span>Hub</span></h1>
+  <p class="lead">Planta certa, casa segura. Um app que identifica plantas pela foto, avisa se elas são tóxicas para cães, gatos e crianças e conecta pessoas que cuidam de plantas perto de você.</p>
+  <div class="meta">
+    <div><b>Equipe</b><span class="todo">Nome da equipe</span></div>
+    <div><b>Integrantes</b>Pedro Canuto · Rodrigo Rodovalho · <span class="todo">demais nomes</span></div>
+    <div><b>Curso / Disciplina</b>Técnico em Desenvolvimento de Sistemas, SENAI CIMATEC · Prototipagem</div>
+    <div><b>Professor</b><span class="todo">Nome do professor</span></div>
+    <div><b>Data de entrega</b><span class="todo">dd/mm/2026</span></div>
+  </div>
+</div></section>
+
+<!-- 2. RESUMO -->
+<section class="slide" id="resumo"><div class="wrap">
+  <div class="num">2 · Resumo executivo</div>
+  <h2>Quem tem pet ou criança em casa não sabe se uma planta é perigosa, e a internet se contradiz</h2>
+  <div class="grid3">
+    <div class="card"><h3>Problema</h3><p>A informação sobre plantas está espalhada em grupos de WhatsApp, vídeos e buscas soltas. As respostas se contradizem e quase nenhum app diz com clareza se a planta é segura para pets e crianças. O cuidado sugerido também ignora o clima local.</p></div>
+    <div class="card"><h3>Solução</h3><p>Um app mobile em que a pessoa fotografa a planta e recebe, primeiro, um selo de segurança (cães, gatos, crianças) com a fonte; depois, os cuidados ajustados ao clima da sua cidade; e por fim pessoas próximas que cultivam a mesma espécie.</p></div>
+    <div class="card"><h3>Público-alvo</h3><p>Pessoas de 25 a 45 anos que têm ou querem ter plantas em casa, principalmente famílias com crianças pequenas e tutores de cães e gatos. Inclui iniciantes que têm medo de errar e entusiastas que querem trocar experiência com vizinhos.</p></div>
+  </div>
+</div></section>
+
+<!-- 3.1 MAPA DE EMPATIA -->
+<section class="slide" id="empatia"><div class="wrap">
+  <div class="num">3 · Identificação da oportunidade · 3.1 Mapa de empatia</div>
+  <h2>Lucia quer plantas em casa sem colocar o filho e o cachorro em risco</h2>
+  <div class="emap">
+    <div class="card e-id"><span><b>Nome:</b> Lucia</span><span><b>Idade:</b> 38 anos</span><span>Recife · casada · filho de 10 anos · um cachorro · dona de pequeno negócio</span></div>
+    <div class="card e-pensa"><h3>O que pensa e sente?</h3><p>Tem medo de levar para casa uma planta que faça mal ao filho ou ao cachorro. Fica ansiosa e desconfiada quando cada site diz uma coisa. Quer ter plantas e sentir que está cuidando bem delas, sem errar.</p></div>
+    <div class="card e-ouve"><h3>O que ouve?</h3><p>Dicas contraditórias de amigos e de grupos de WhatsApp. O vendedor da floricultura diz que "é tranquila". Parentes contam casos de pet que passou mal depois de mastigar uma folha.</p></div>
+    <figure class="e-foto"><img src="img/persona-lucia.jpg" alt="Persona Lucia, 38 anos, Recife, mãe de um menino de 10 anos e tutora de um cachorro" loading="lazy"></figure>
+    <div class="card e-ve"><h3>O que vê?</h3><p>Plantas bonitas na casa de amigos, em lojas e no Instagram. Vídeos e sites com informações diferentes sobre a mesma planta. Apps de identificação que cobram para mostrar se a planta é tóxica.</p></div>
+    <div class="card e-faz"><h3>O que faz e fala?</h3><p>Pesquisa em vários sites, desiste e vai até a floricultura só para perguntar, perdendo uma tarde. Diz: "Quero cuidar das minhas plantas sem colocar minha família ou meu pet em risco."</p></div>
+    <div class="card e-dor"><h3>Dores</h3><ul><li>Informação contraditória e sem fonte</li><li>Não tem como saber se a planta é tóxica antes de comprar</li><li>Conselhos de cuidado que ignoram o clima da cidade</li><li>Fica sozinha quando a planta adoece</li></ul></div>
+    <div class="card e-nec"><h3>Necessidades</h3><ul><li>Confirmar na hora se a planta é segura para crianças e pets</li><li>Uma resposta confiável, com fonte</li><li>Cuidados simples e adaptados ao clima local</li><li>Conversar com pessoas reais que cultivam a mesma planta</li></ul></div>
+  </div>
+  <p class="note"><b>Quem sofre com o problema:</b> famílias com crianças pequenas, tutores de cães e gatos e iniciantes. Na pesquisa (Google Forms), quem ainda não cuida de plantas disse que não sabe por onde começar e tem medo de fazer mal a um pet ou familiar.</p>
+</div></section>
+
+<!-- 3.2 JUSTIFICATIVA -->
+<section class="slide" id="justificativa"><div class="wrap">
+  <div class="num">3.2 · Justificativa</div>
+  <h2>Uma planta comum na sala pode causar intoxicação, e a resposta precisa vir antes da compra</h2>
+  <div class="grid2">
+    <div>
+      <h3>Por que o problema é relevante</h3>
+      <ul>
+        <li>Plantas ornamentais muito comuns no Brasil, como comigo-ninguém-pode, costela-de-adão, espada-de-são-jorge e lírios, aparecem nas listas de plantas tóxicas da ASPCA para cães e gatos.</li>
+        <li>Plantas estão entre as causas de intoxicação registradas pelo SINITOX/Fiocruz, com crianças pequenas entre as vítimas mais frequentes.</li>
+        <li>Os apps concorrentes não mostram toxicidade em destaque, ou cobram por ela.</li>
+        <li>Conselhos de cuidado genéricos falham porque não levam em conta o clima da cidade.</li>
+      </ul>
+      <p class="note"><span class="todo">Inserir o número atualizado do SINITOX</span> de intoxicações por plantas, com o ano, para reforçar este slide.</p>
+    </div>
+    <div>
+      <h3>Impactos esperados</h3>
+      <div class="grid3" style="margin-top:8px">
+        <div class="card"><h3>Segurança</h3><p>Menos acidentes com pets e crianças: o selo aparece antes de qualquer outra informação, com o telefone do Disque-Intoxicação (0800 722 6001) quando há risco.</p></div>
+        <div class="card"><h3>Confiança</h3><p>Resposta com fonte citada no lugar de dez opiniões diferentes.</p></div>
+        <div class="card"><h3>Comunidade</h3><p>Vizinhos que cultivam a mesma planta trocam dicas e mudas, sem expor o endereço de ninguém.</p></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 4. PRODUTO -->
+<section class="slide" id="produto"><div class="wrap">
+  <div class="num">4 · Descrição do produto</div>
+  <h2>Flora Hub: identificar, proteger, cuidar e conectar</h2>
+  <p class="lead"><b>Objetivo:</b> reunir em um só app a identificação da planta, a segurança para pets e crianças, o cuidado de acordo com o clima e uma comunidade local de confiança.</p>
+  <div class="grid2">
+    <div class="scroll" style="margin-top:0"><table class="stack">
+      <thead><tr><th>Funcionalidade principal</th><th>Situação hoje</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Funcionalidade"><span>Identificação da planta pela foto (IA)</span></td><td data-l="Situação"><span><span class="tag ok">Funciona no back-end</span></span></td></tr>
+        <tr><td data-l="Funcionalidade"><span>Selo de toxicidade para cães, gatos e crianças, com fonte</span></td><td data-l="Situação"><span><span class="tag ok">No código, falta demonstrar</span></span></td></tr>
+        <tr><td data-l="Funcionalidade"><span>Auxílio rápido em caso de risco (Disque-Intoxicação, SAMU, veterinário)</span></td><td data-l="Situação"><span><span class="tag ok">No código, falta demonstrar</span></span></td></tr>
+        <tr><td data-l="Funcionalidade"><span>Cuidados de acordo com o clima local (OpenWeather)</span></td><td data-l="Situação"><span><span class="tag ok">Funciona no back-end</span></span></td></tr>
+        <tr><td data-l="Funcionalidade"><span>Meu jardim e lembretes de rega</span></td><td data-l="Situação"><span><span class="tag warn">Só no protótipo</span></span></td></tr>
+        <tr><td data-l="Funcionalidade"><span>Comunidade por proximidade e inbox</span></td><td data-l="Situação"><span><span class="tag warn">Só no protótipo</span></span></td></tr>
+        <tr><td data-l="Funcionalidade"><span>Cadastro, login e modo visitante</span></td><td data-l="Situação"><span><span class="tag warn">Só no protótipo</span></span></td></tr>
+      </tbody></table></div>
+    <div>
+      <div class="card"><h3>Diferenciais</h3><ul>
+        <li>O selo de segurança vem antes de tudo e é gratuito; nos concorrentes ele não existe ou fica atrás de assinatura.</li>
+        <li>Base própria de toxicidade conferida na ASPCA, consultada antes da IA. Se a IA tiver que estimar, o app nunca diz "segura".</li>
+        <li>Identificação, cuidado e comunidade no mesmo fluxo: a identificação vira o começo de uma conversa.</li>
+        <li>Privacidade: o endereço nunca aparece; vizinhos veem só apelido, bairro e faixa de distância.</li></ul></div>
+      <div class="card" style="margin-top:12px"><h3>Benefícios para o usuário</h3><p>Decidir na hora, ainda na loja, se pode levar a planta para casa; cuidar melhor sem decorar regras; ter a quem perguntar.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 5/6. MERCADO -->
+<section class="slide" id="mercado"><div class="wrap">
+  <div class="num">5 · Análise de mercado · 6 · Mercado de atuação</div>
+  <h2>O produto fica entre três mercados: jardinagem, pets e apps com IA</h2>
+  <div class="grid2">
+    <div class="card"><h3>Setor</h3><p>Aplicativos de estilo de vida e cuidado com plantas (jardinagem doméstica), com interseção com o mercado pet e com saúde e segurança da família. Modelo de negócio de app gratuito com recursos premium e parcerias locais.</p>
+      <p class="note"><span class="todo">Opcional: incluir um dado de tamanho do mercado pet ou de jardinagem no Brasil</span>, com fonte (Abinpet, Ibraflor).</p></div>
+    <div class="card"><h3>Tendências</h3><ul>
+      <li>Mais gente cultivando plantas em apartamento desde a pandemia ("plant parents").</li>
+      <li>Pets tratados como membros da família, com cuidado crescente com a segurança da casa.</li>
+      <li>IA multimodal (foto + texto) virou acessível por API, o que barateia a identificação.</li>
+      <li>Busca por comunidades locais e economia de troca entre vizinhos.</li>
+      <li>Usuários desconfiam de respostas de IA sem fonte: transparência virou diferencial.</li></ul></div>
+  </div>
+</div></section>
+
+<!-- 7. CONCORRENTES -->
+<section class="slide" id="concorrentes"><div class="wrap">
+  <div class="num">7 · Concorrentes</div>
+  <h2>Nenhum concorrente junta identificação, segurança e comunidade</h2>
+  <p class="lead">Auditoria de concorrentes feita no case de UX (certificado Google UX Design, set/2026).</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>App</th><th>Tipo</th><th>Preço</th><th>Ponto forte</th><th>Lacuna</th><th class="n">Toxicidade</th><th class="n">Comunidade</th></tr></thead>
+    <tbody>
+      <tr><td data-l="App"><span><b>PictureThis</b></span></td><td data-l="Tipo"><span>Direto</span></td><td data-l="Preço"><span>US$ 39,99/ano; grátis limitado a 5 IDs/dia</span></td><td data-l="Ponto forte"><span>Identificação rápida, 400 mil+ espécies</span></td><td data-l="Lacuna"><span>Toxicidade atrás do pagamento, sem comunidade</span></td><td class="n" data-l="Toxicidade"><span>Pago</span></td><td class="n" data-l="Comunidade"><span>Não</span></td></tr>
+      <tr><td data-l="App"><span><b>Planta</b></span></td><td data-l="Tipo"><span>Direto</span></td><td data-l="Preço"><span>US$ 35,99/ano</span></td><td data-l="Ponto forte"><span>Agenda de cuidados por planta e local</span></td><td data-l="Lacuna"><span>Identificação paga, sem comunidade nem selo</span></td><td class="n" data-l="Toxicidade"><span>Não</span></td><td class="n" data-l="Comunidade"><span>Não</span></td></tr>
+      <tr><td data-l="App"><span><b>PlantNet</b></span></td><td data-l="Tipo"><span>Indireto</span></td><td data-l="Preço"><span>Grátis</span></td><td data-l="Ponto forte"><span>Base científica, cita fontes e confiança</span></td><td data-l="Lacuna"><span>Acadêmico, sem cuidados nem segurança</span></td><td class="n" data-l="Toxicidade"><span>Não</span></td><td class="n" data-l="Comunidade"><span>Pouca</span></td></tr>
+      <tr><td data-l="App"><span><b>GrowIt!</b></span></td><td data-l="Tipo"><span>Indireto</span></td><td data-l="Preço"><span>Grátis</span></td><td data-l="Ponto forte"><span>Feed social de jardineiros</span></td><td data-l="Lacuna"><span>Sem identificação, conselhos sem verificação</span></td><td class="n" data-l="Toxicidade"><span>Não</span></td><td class="n" data-l="Comunidade"><span>Sim</span></td></tr>
+      <tr class="us"><td data-l="App"><span><b>Flora Hub</b></span></td><td data-l="Tipo"><span>Nossa proposta</span></td><td data-l="Preço"><span>Grátis + premium planejado</span></td><td data-l="Ponto forte"><span>Selo de segurança com fonte + clima + vizinhos</span></td><td data-l="Lacuna"><span>Ainda não lançado; sem dados de uso real</span></td><td class="n" data-l="Toxicidade"><span>Grátis, em destaque</span></td><td class="n" data-l="Comunidade"><span>Local</span></td></tr>
+    </tbody></table></div>
+</div></section>
+
+<!-- 8. MATERIAIS -->
+<section class="slide" id="materiais"><div class="wrap">
+  <div class="num">8 · Lista de materiais utilizados</div>
+  <h2>Um protótipo de software precisa de papel, telas e serviços na nuvem</h2>
+  <p class="note"><span class="todo">Conferir com a lista entregue na atividade anterior</span> e ajustar as quantidades.</p>
+  <div class="grid3">
+    <div class="card"><h3>Físicos</h3><ul><li>Papel sulfite e canetas (5 iterações de wireframe em papel)</li><li>Notebook para design e programação</li><li>Celular para fotografar plantas e testar o protótipo</li><li>Plantas reais para os testes de identificação</li></ul></div>
+    <div class="card"><h3>Digitais</h3><ul><li>Arquivo Figma com wireframe, low-fi, mockups e protótipo</li><li>Formulário Google Forms da pesquisa</li><li>Repositório GitHub com requisitos e diagramas</li><li>Banco PostgreSQL local</li></ul></div>
+    <div class="card"><h3>Serviços (APIs)</h3><ul><li>OpenAI (GPT-4o) para identificar a planta</li><li>OpenWeather para o clima da cidade</li><li>Lista de plantas tóxicas da ASPCA como fonte da base própria</li></ul></div>
+  </div>
+</div></section>
+
+<!-- 9. MATRIZ DE DECISÃO -->
+<section class="slide" id="decisao"><div class="wrap">
+  <div class="num">9 · Matriz de decisão</div>
+  <h2>O protótipo navegável no Figma venceu, com o back-end como prova técnica</h2>
+  <p class="lead">Notas de 1 a 5, multiplicadas pelo peso do critério. <span class="todo">Trocar pelos pesos e notas da matriz feita em sala.</span></p>
+  <div class="scroll"><table id="matriz"></table></div>
+  <p class="note"><b>Motivo da escolha:</b> o Figma permite testar o fluxo completo com usuários reais, sem custo e com rapidez, e é a ferramenta usada pela turma. O protótipo funcional em código fica com nota menor no geral porque é lento e caro para mudar, mas é o único que prova que a identificação e o alerta de toxicidade funcionam de verdade. Por isso ele entra como complemento, na Prova de Conceito.</p>
+</div></section>
+
+<!-- 10. FERRAMENTAS -->
+<section class="slide" id="ferramentas"><div class="wrap">
+  <div class="num">10 · Ferramentas utilizadas</div>
+  <h2>Figma no design, Spring Boot e IA no back-end</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Ferramenta</th><th>Usou?</th><th>Para quê</th></tr></thead>
+    <tbody id="tools"></tbody></table></div>
+</div></section>
+
+<!-- 11. DIÁRIO -->
+<section class="slide" id="diario"><div class="wrap">
+  <div class="num">11 · Desenvolvimento do protótipo · Diário de desenvolvimento</div>
+  <h2>Do caderno ao protótipo de alta fidelidade em cinco etapas</h2>
+  <ol class="steps">
+    <li><time>jul/2025</time><h3>Planejamento</h3><p>Concepção da ideia no 1º semestre do curso. Requisitos funcionais (RF01 a RF21) e não funcionais documentados no README do repositório da equipe.</p></li>
+    <li><time>set/2026</time><h3>Concepção</h3><p>Pesquisa com usuários no Google Forms, persona Lucia, mapa da jornada e auditoria de 4 concorrentes. Cinco wireframes em papel da tela inicial.</p></li>
+    <li><time>set a out/2026</time><h3>Construção</h3><p>Wireframe digital (14 telas), protótipo de baixa fidelidade (12 telas), mockups M1 a M4 e alta fidelidade no Figma. Back-end em Spring Boot com Spring AI, OpenWeather e base de toxicidade (01/10).</p></li>
+    <li><time>set a out/2026</time><h3>Testes</h3><p>Estudo de usabilidade não moderado com 5 participantes. No back-end, 25 testes automatizados (JUnit), 7 deles só da toxicidade.</p></li>
+    <li><time>out a nov/2026</time><h3>Ajustes finais</h3><p>Selo de segurança acima da dobra, fonte maior e um único botão "Adicionar ao meu jardim". Em 30/11, plano para alinhar o Figma com o que a API realmente devolve.</p></li>
+  </ol>
+  <p class="note"><span class="todo">Acrescentar as datas exatas das aulas</span> em que cada etapa foi feita, se o professor pedir o diário por aula.</p>
+</div></section>
+
+<!-- 11. EVIDÊNCIAS -->
+<section class="slide" id="evidencias"><div class="wrap">
+  <div class="num">11 · Evidências</div>
+  <h2>Papel, wireframe digital e baixa fidelidade</h2>
+  <div class="gallery">
+    <figure class="shot"><img src="img/wireframe-papel.jpg" alt="Wireframes da tela inicial desenhados em papel" loading="lazy"><figcaption>Wireframes em papel da tela inicial</figcaption></figure>
+    <figure class="shot"><img src="img/wireframe-digital.jpg" alt="Wireframe digital com 14 telas do app" loading="lazy"><figcaption>Wireframe digital: 14 telas</figcaption></figure>
+  </div>
+  <h3 style="margin-top:32px">Protótipo de baixa fidelidade (12 telas)</h3>
+  <div class="phones" id="lowfi" style="margin-top:16px"></div>
+</div></section>
+
+<section class="slide" id="evidencias2"><div class="wrap">
+  <div class="num">11 · Evidências</div>
+  <h2>O teste mudou a tela de resultado: o alerta subiu para o topo</h2>
+  <div class="grid2">
+    <div class="phones">
+      <figure class="phone"><img src="img/resultado-antes.jpg" alt="Tela de resultado antes do teste de usabilidade" loading="lazy"><figcaption>Antes do teste</figcaption></figure>
+      <figure class="phone"><img src="img/resultado-depois.jpg" alt="Tela de resultado depois do teste de usabilidade" loading="lazy"><figcaption>Depois do teste</figcaption></figure>
+    </div>
+    <div class="card"><h3>Achados da rodada 1 (5 participantes)</h3><ul>
+      <li><b>5 de 5</b> identificaram uma planta e abriram as recomendações sem ajuda.</li>
+      <li>Saudável ou doente ficava só no texto, sem sinal visual: fácil de passar despercebido.</li>
+      <li><b>3 de 5</b> seguiram para a comunidade: a tela de resultado parecia um beco sem saída.</li>
+      <li><b>3 de 5</b> aceitaram criar conta; outros queriam explorar antes ou esperavam login com Google.</li></ul>
+      <h3>O que mudou</h3><p>Selo de segurança acima da dobra, tipografia maior, um único botão principal, atalho "vizinhos cultivam esta planta" e "Continuar com Google" no cadastro.</p></div>
+  </div>
+</div></section>
+
+<!-- 12. POC -->
+<section class="slide" id="poc"><div class="wrap">
+  <div class="num">12 · Matriz de Prova de Conceito (POC)</div>
+  <h2>Três hipóteses confirmadas, três parciais e uma ainda só no protótipo</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Hipótese</th><th>Como testamos</th><th>Critério de sucesso</th><th>Resultado</th><th>Status</th></tr></thead>
+    <tbody id="pocb"></tbody></table></div>
+</div></section>
+
+<!-- 13. PROTÓTIPO FINAL -->
+<section class="slide" id="final"><div class="wrap">
+  <div class="num">13 · Protótipo final</div>
+  <h2>Foto, selo de segurança, cuidados e comunidade em quatro toques</h2>
+  <div class="phones" style="margin-top:28px">
+    <figure class="phone"><img src="img/M1-home.png" alt="Mockup da tela inicial" loading="lazy"><figcaption>M1 Início</figcaption></figure>
+    <figure class="phone"><img src="img/M2-identificar.png" alt="Mockup da tela de identificar planta pela câmera" loading="lazy"><figcaption>M2 Identificar</figcaption></figure>
+    <figure class="phone"><img src="img/M3-resultado.png" alt="Mockup do resultado com alerta de toxicidade" loading="lazy"><figcaption>M3 Resultado</figcaption></figure>
+    <figure class="phone"><img src="img/M4-comunidade.png" alt="Mockup da comunidade por proximidade" loading="lazy"><figcaption>M4 Comunidade</figcaption></figure>
+  </div>
+  <div class="grid3">
+    <div class="card"><h3>Como funciona</h3><p>1. A pessoa abre o app e toca em Identificar. 2. Fotografa a planta. 3. O app mostra o nome, o selo para cães, gatos e crianças e a fonte. 4. Abaixo, luz, rega e o clima de hoje. 5. Um atalho leva aos vizinhos que cultivam a mesma planta.</p></div>
+    <div class="card"><h3>Principais características</h3><ul><li>Selo com ícone e texto, nunca só cor</li><li>Uso sem cadastro na primeira identificação</li><li>Navegação: Início, Identificar, Comunidade, Perfil</li><li>Identidade: Poppins + Roboto, verde #324434, creme #F7F5EF, dourado #F0CA84</li></ul></div>
+    <div class="card"><h3>Links</h3><ul>
+      <li><a href="https://www.figma.com/proto/Z9ti5hkQhXKvoyD1NjFLLS/UX-DESIGN---GOOGLE-PROJECT?node-id=20-5&p=f&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=20%3A5&show-proto-sidebar=1">Protótipo navegável no Figma</a></li>
+      <li><a href="https://portfolio-pedrocanuto-desenvolvedor.vercel.app/frontend/google-ux-designer">Case study completo no portfólio</a></li>
+      <li><span class="todo">Link do vídeo de demonstração</span></li></ul></div>
+  </div>
+</div></section>
+
+<section class="slide" id="final2"><div class="wrap">
+  <div class="num">13 · Protótipo final · alta fidelidade e back-end</div>
+  <h2>As telas de alta fidelidade e a interface que já conversa com a API</h2>
+  <figure class="shot" style="margin-top:24px"><img src="img/hifi-telas.jpg" alt="Doze telas do protótipo de alta fidelidade" loading="lazy"><figcaption>Alta fidelidade: abertura, identificação, resultado, comunidade, cadastro, jardim e nova publicação</figcaption></figure>
+  <div class="gallery">
+    <figure class="shot"><img src="img/backend-aba-sobre.jpg" alt="Interface de teste do back-end, aba Sobre" loading="lazy"><figcaption>Resposta real da API: aba Sobre</figcaption></figure>
+    <figure class="shot"><img src="img/backend-aba-cuidados.jpg" alt="Interface de teste do back-end, aba Cuidados" loading="lazy"><figcaption>Aba Cuidados</figcaption></figure>
+    <figure class="shot"><img src="img/backend-aba-clima.jpg" alt="Interface de teste do back-end, aba Clima" loading="lazy"><figcaption>Aba Clima (OpenWeather)</figcaption></figure>
+  </div>
+  <p class="note">Essas capturas são de um build anterior à toxicidade (set/2026). Para a apresentação, vale recompilar o back-end e tirar um print novo com o selo.</p>
+</div></section>
+
+<!-- 14. CUSTOS -->
+<section class="slide" id="custos"><div class="wrap">
+  <div class="num">14 · Custos e viabilidade</div>
+  <h2>O custo principal é a chamada de IA por foto; o resto cabe em planos gratuitos</h2>
+  <div class="grid2">
+    <div class="scroll" style="margin-top:0"><table>
+      <thead><tr><th>Item</th><th>Custo estimado</th></tr></thead>
+      <tbody>
+        <tr><td>Figma (plano Starter / educação)</td><td>R$ 0</td></tr>
+        <tr><td>OpenAI GPT-4o, 1 a 2 chamadas por identificação</td><td><span class="todo">medir no painel da OpenAI</span></td></tr>
+        <tr><td>OpenWeather (plano gratuito)</td><td>R$ 0</td></tr>
+        <tr><td>Servidor + PostgreSQL na nuvem</td><td><span class="todo">cotar</span></td></tr>
+        <tr><td>Contas nas lojas de apps</td><td>Google Play US$ 25 (única); Apple US$ 99/ano</td></tr>
+      </tbody></table></div>
+    <div>
+      <div class="card"><h3>Fontes de receita</h3><ul><li>Premium (planejado no case: US$ 2,99/mês): identificações ilimitadas, lembretes, jardim completo</li><li>Parcerias com floriculturas e viveiros do bairro</li><li>Troca e venda de mudas entre vizinhos, com taxa pequena</li></ul></div>
+      <div class="card" style="margin-top:12px"><h3>Viabilidade</h3><p><b>Técnica:</b> a identificação e o clima já funcionam no back-end. <b>Comercial:</b> concorrentes cobram US$ 36 a 40 por ano, o que mostra que o público paga por cuidado de plantas. <b>Legal:</b> LGPD para fotos e localização, e aviso de que o app não substitui veterinário nem centro de intoxicação.</p>
+      <h3>Reaproveitamento</h3><p>O back-end reaproveita o projeto Spring AI Budgeting (DIO); os componentes do Figma servem para todas as telas; e o app incentiva a troca de mudas e vasos entre vizinhos em vez de comprar novos.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 15. MELHORIAS -->
+<section class="slide" id="melhorias"><div class="wrap">
+  <div class="num">15 · Melhorias futuras</div>
+  <h2>Próximo passo: cada informação com sua fonte e seu grau de certeza</h2>
+  <div class="grid3">
+    <div class="card"><h3>Versão 1.1 · confiança</h3><ul><li>Fonte e certeza em cada campo, não só na identificação</li><li>Consultar a base própria antes da IA</li><li>Pl@ntNet para identificar e GBIF para nomes científicos</li><li>Ampliar a base de toxicidade e incluir SINITOX para crianças</li></ul></div>
+    <div class="card"><h3>Versão 1.2 · comunidade</h3><ul><li>Cadastro, login e modo visitante no back-end</li><li>Feed por proximidade com endereço cifrado e distância em faixas</li><li>Inbox entre vizinhos e moderação</li><li>Meu jardim com lembretes de rega</li></ul></div>
+    <div class="card"><h3>Versão 2.0 · app</h3><ul><li>App mobile publicado nas lojas</li><li>Busca com IA na base própria e na web (RAG)</li><li>Troca de mudas entre vizinhos</li><li>Segunda rodada de testes de usabilidade</li></ul></div>
+  </div>
+</div></section>
+
+<!-- 16. CONCLUSÃO -->
+<section class="slide" id="conclusao"><div class="wrap">
+  <div class="num">16 · Conclusão</div>
+  <h2>Prototipar cedo mostrou o que importa: a segurança vem antes da curiosidade</h2>
+  <div class="grid3">
+    <div class="card"><h3>Aprendizados</h3><p>Testar com 5 pessoas já mudou a tela mais importante do app. Separar o que é protótipo do que é código evitou prometer o que não existe. E uma resposta de IA sem fonte não basta para um assunto de saúde: por isso a base própria da ASPCA.</p></div>
+    <div class="card"><h3>Contribuição</h3><p>Um fluxo que responde em segundos se uma planta é segura para crianças e pets, com fonte, e transforma cada identificação em uma conexão com vizinhos.</p></div>
+    <div class="card"><h3>Considerações da equipe</h3><p><span class="todo">Texto da equipe</span></p></div>
+  </div>
+</div></section>
+
+<!-- 17. REFERÊNCIAS -->
+<section class="slide" id="referencias"><div class="wrap">
+  <div class="num">17 · Referências</div>
+  <h2>Referências</h2>
+  <div class="grid2">
+    <div><h3>Sites e bases</h3><ul class="refs">
+      <li>ASPCA. Toxic and Non-Toxic Plant List. aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants</li>
+      <li>FIOCRUZ. SINITOX: Sistema Nacional de Informações Tóxico-Farmacológicas. sinitox.icict.fiocruz.br</li>
+      <li>ANVISA. Disque-Intoxicação 0800 722 6001.</li>
+      <li>OpenWeather. Current Weather Data API. openweathermap.org/api</li>
+      <li>OpenAI. API Reference. platform.openai.com/docs</li>
+      <li>Spring. Spring AI Reference. docs.spring.io/spring-ai</li>
+      <li>PictureThis, Planta, PlantNet e GrowIt!: sites oficiais (auditoria de set/2026).</li></ul></div>
+    <div><h3>Cursos, livros e normas</h3><ul class="refs">
+      <li>Google. Google UX Design Professional Certificate. Coursera.</li>
+      <li>BRASIL. Lei nº 13.709/2018: Lei Geral de Proteção de Dados (LGPD).</li>
+      <li>W3C. Web Content Accessibility Guidelines (WCAG) 2.1.</li>
+      <li><span class="todo">Livros ou artigos indicados pelo professor</span></li></ul></div>
+  </div>
+</div></section>
+
+<!-- 18. ANEXOS -->
+<section class="slide" id="anexos"><div class="wrap">
+  <div class="num">18 · Anexos</div>
+  <h2>Anexos</h2>
+  <div class="grid3">
+    <div class="card"><h3>Questionários e entrevistas</h3><ul><li><span class="todo">Link do Google Forms</span></li><li><a href="https://portfolio-pedrocanuto-desenvolvedor.vercel.app/frontend/google-ux-designer">Apresentação do estudo de usabilidade (portfólio)</a></li></ul></div>
+    <div class="card"><h3>Diagramas</h3><ul><li><a href="https://github.com/DataCanuto/florahub-team-repository">Casos de uso, classes, sequência e atividades (repositório da equipe)</a></li><li>Requisitos RF01 a RF21 e RS01 a RS08 (README)</li></ul></div>
+    <div class="card"><h3>Prints e desenhos</h3><ul><li>Wireframes em papel e digital (slide de evidências)</li><li>12 telas de baixa fidelidade e 4 mockups</li><li>Interface de teste do back-end</li></ul></div>
+  </div>
+</div></section>
+
+<nav id="nav" aria-label="Navegação dos slides"><button id="prev" aria-label="Slide anterior">‹</button><span id="count">1 / 1</span><button id="next" aria-label="Próximo slide">›</button></nav>
+
+<script>
+{
+// 9. Matriz de decisão: edite pesos e notas aqui
+const crit=[["Custo",2],["Tempo de produção",2],["Testar com usuários",3],["Fidelidade visual",1],["Provar a tecnologia",2]];
+const opts=[["Protótipo em papel",[5,5,2,1,1]],["Figma navegável (low-fi)",[5,4,5,3,1]],["Mockup alta fidelidade (Figma)",[5,2,4,5,1]],["Protótipo funcional em código",[3,1,2,2,5]]];
+const max=crit.reduce((s,c)=>s+c[1]*5,0);
+const tot=opts.map(o=>o[1].reduce((s,v,i)=>s+v*crit[i][1],0));
+const best=Math.max(...tot);
+document.getElementById('matriz').innerHTML='<thead><tr><th>Método</th>'+crit.map(c=>`<th class="n">${c[0]}<br><small>peso ${c[1]}</small></th>`).join('')+'<th class="n">Total</th><th style="min-width:90px"></th></tr></thead><tbody>'+opts.map((o,k)=>`<tr class="${tot[k]===best?'win':''}"><td><b>${o[0]}</b></td>${o[1].map(v=>`<td class="n">${v}</td>`).join('')}<td class="n"><b>${tot[k]}</b>/${max}</td><td><div class="bar"><i style="width:${tot[k]/max*100}%"></i></div></td></tr>`).join('')+'</tbody>';
+
+// 10. Ferramentas
+const tools=[
+["Figma","ok","Sim","Wireframe digital, baixa fidelidade, mockups, alta fidelidade e protótipo navegável com as transições."],
+["Canva","na","Confirmar","Se a equipe usou para slides ou peças de divulgação, descrever aqui."],
+["SketchUp","na","Não se aplica","Modelagem 3D; o produto é um app, sem peça física."],
+["Tinkercad","na","Não se aplica","Circuitos e modelos 3D; não há hardware no projeto."],
+["Arduino IDE","na","Não se aplica","Não há microcontrolador no projeto."],
+["AutoCAD","na","Não se aplica","Desenho técnico; não há peça física."],
+["Excel / Google Forms","ok","Sim","Questionário da pesquisa com usuários e tabulação das respostas; planilha de casos de teste."],
+["Miro","na","Confirmar","Se o mapa de empatia ou a jornada foram feitos no Miro, descrever aqui."],
+["Outras: Spring Boot, Spring AI, PostgreSQL","ok","Sim","Back-end da POC: identificação com GPT-4o, motor de regras de cuidado e base de toxicidade com 54 registros."],
+["Outras: OpenAI e OpenWeather","ok","Sim","APIs de identificação por imagem e de clima atual da cidade."],
+["Outras: GitHub, Mermaid, Claude Code","ok","Sim","Requisitos e diagramas versionados; apoio na escrita do código, dos testes e desta documentação."]];
+document.getElementById('tools').innerHTML=tools.map(t=>`<tr><td data-l="Ferramenta"><span><b>${t[0]}</b></span></td><td data-l="Usou?"><span><span class="tag ${t[1]}">${t[2]}</span></span></td><td data-l="Para quê"><span>${t[3]}</span></td></tr>`).join('');
+
+// 12. POC
+const poc=[
+["A pessoa consegue identificar uma planta e ver o resultado sozinha","Estudo de usabilidade não moderado no protótipo Figma","4 de 5 concluem sem ajuda","5 de 5 concluíram","ok","Confirmada"],
+["A IA identifica a espécie a partir de uma foto","Back-end Spring AI + GPT-4o com fotos reais","Nome científico correto e nível de certeza","Funciona. A certeza é uma autoavaliação do modelo, sem fonte citada","warn","Parcial"],
+["Dá para avisar toxicidade com fonte confiável","Base própria conferida na ASPCA (36 espécies + 18 gêneros), consultada antes da IA; 7 testes automatizados","Cães, gatos e crianças com fonte; nunca \"segura\" sem verificação","Implementado e testado no código; falta recompilar o back-end para a demonstração","warn","Parcial"],
+["O cuidado pode se ajustar ao clima local","OpenWeather + motor de regras (rega, temperatura, umidade, vento, UV)","Recomendação muda conforme o clima","Funciona; índice UV vem vazio no plano gratuito","ok","Confirmada"],
+["O resultado leva a pessoa à comunidade","Estudo de usabilidade","4 de 5 seguem para a comunidade","3 de 5; tela ajustada com atalho para vizinhos","warn","Ajustada"],
+["Cadastro no momento certo converte","Estudo de usabilidade","4 de 5 criam conta","3 de 5; adicionados login com Google e modo visitante","ok","Ajustada"],
+["Mostrar vizinhos sem expor o endereço","Só no protótipo (Figma); regra definida: apelido, bairro e faixa de distância","Teste com usuários","Ainda não testado e sem back-end","bad","Pendente"]];
+document.getElementById('pocb').innerHTML=poc.map(p=>`<tr><td data-l="Hipótese"><span><b>${p[0]}</b></span></td><td data-l="Teste"><span>${p[1]}</span></td><td data-l="Critério"><span>${p[2]}</span></td><td data-l="Resultado"><span>${p[3]}</span></td><td data-l="Status"><span><span class="tag ${p[4]}">${p[5]}</span></span></td></tr>`).join('');
+
+// 11. Baixa fidelidade
+const lf=[["01-welcome","Boas-vindas"],["02-login","Login"],["03-register","Cadastro"],["04-home","Início"],["05-identify","Identificar"],["06-loading","Carregando"],["07-result","Resultado"],["08-fail","Falha"],["09-community","Comunidade"],["10-post","Post"],["11-profile","Perfil"],["12-inbox","Inbox"]];
+document.getElementById('lowfi').innerHTML=lf.map((s,i)=>`<figure class="phone" style="width:clamp(110px,12vw,150px)"><img src="img/${s[0]}.png" alt="Tela ${i+1} de baixa fidelidade: ${s[1]}" loading="lazy"><figcaption>${String(i+1).padStart(2,'0')} ${s[1]}</figcaption></figure>`).join('');
+
+// Navegação
+const slides=[...document.querySelectorAll('.slide')];
+const count=document.getElementById('count'),prog=document.getElementById('prog');
+let cur=0;
+const go=i=>{cur=Math.max(0,Math.min(slides.length-1,i));slides[cur].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=slides.indexOf(e.target);count.textContent=`${cur+1} / ${slides.length}`;prog.style.width=`${(cur+1)/slides.length*100}%`}})},{threshold:.35});
+slides.forEach(s=>io.observe(s));
+count.textContent=`1 / ${slides.length}`;
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();go(cur+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}});
+}
+</script>
